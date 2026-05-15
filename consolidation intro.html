@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Business Combination · 11 cards</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700;1,9..144,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --paper: #FAF6EE;
+  --paper-deep: #F1EADC;
+  --paper-soft: #F5EEDF;
+  --ink: #1A1612;
+  --ink-soft: #3D342B;
+  --muted: #8C7F6E;
+  --line: #D8CEBD;
+  --line-soft: #E8DFCC;
+  --brick: #C44128;
+  --brick-deep: #9B2F1A;
+  --brick-soft: #F4DDD4;
+  --brick-tint: #FBEEE7;
+  --yellow: #FFE066;
+  --serif: 'Fraunces', 'Pretendard Variable', 'Pretendard', Georgia, serif;
+  --sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(26, 22, 18, 0.07) 1px, transparent 0);
+  background-size: 5px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  min-height: 100vh;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-weight: 500;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.viewport {
+  height: min(calc(100vh - 180px), calc(92vw * 5 / 4));
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow:
+    0 30px 60px rgba(26, 22, 18, 0.16),
+    0 8px 20px rgba(26, 22, 18, 0.10),
+    0 0 0 1px rgba(26, 22, 18, 0.05);
+  background: var(--paper);
+  touch-action: pan-y;
+}
+
+.track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: grab;
+}
+.track.dragging { transition: none; cursor: grabbing; }
+
+.card {
+  min-width: 100%;
+  height: 100%;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(26, 22, 18, 0.06) 1px, transparent 0);
+  background-size: 4px 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Typography */
+.display {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-size: clamp(40px, 7.5vw, 58px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+.display em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--brick);
+}
+
+.h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-variation-settings: "opsz" 96, "SOFT" 30;
+  font-size: clamp(28px, 4.6vw, 36px);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+.h2 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--brick);
+}
+
+.lede {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.lede.tight { line-height: 1.4; }
+.lede b { font-weight: 700; }
+
+.note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* Section header */
+.head-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.section-label {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-variation-settings: "opsz" 9;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brick);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+.section-label::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--brick);
+}
+.section-label .bonus-pill {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: var(--brick);
+  padding: 3px 7px;
+  border: 1.4px solid var(--brick);
+  border-radius: 3px;
+  margin-left: 4px;
+}
+
+.card-num {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-variation-settings: "opsz" 144;
+  font-size: 42px;
+  color: var(--muted);
+  opacity: 0.55;
+  line-height: 0.85;
+  flex-shrink: 0;
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 12px 0;
+}
+
+.title-area {
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+
+/* Zero step */
+.zero-step {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.zero-badge {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-variation-settings: "opsz" 9;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+  border: 1.5px solid rgba(250, 246, 238, 0.4);
+  padding: 5px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  align-self: flex-start;
+  line-height: 1;
+}
+.zero-step .text {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.zero-step b { font-weight: 700; }
+
+/* Calc / T-account */
+.calc {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.calc .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+  font-size: 17px;
+}
+.calc .row.sum {
+  border-top: 1.5px solid var(--ink);
+  margin-top: 7px;
+  padding-top: 9px;
+  font-weight: 700;
+}
+.calc .row.sum .v { font-size: 19px; }
+.calc .row .lbl-l {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.calc .row .v {
+  font-weight: 700;
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 144;
+}
+.calc .row.indent {
+  padding-left: 14px;
+  font-size: 14px;
+}
+.calc .row.indent .lbl-l { color: var(--muted); }
+.calc .row.indent .v {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.calc .row.sub .lbl-l,
+.calc .row.sub .v { color: var(--brick); }
+.calc .row .v.plug { color: var(--brick); }
+.calc.compact .row { font-size: 14.5px; padding: 2.5px 0; }
+
+/* Trap list */
+.trap-block { margin-top: auto; }
+.trap-label {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.trap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.trap-item {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.trap-item .mark {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--brick);
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+.trap-item b { font-weight: 700; }
+
+/* Answer */
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--brick);
+  color: var(--paper);
+  padding: 14px 20px;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+.answer .spotlight {
+  font-family: var(--serif);
+  font-variation-settings: "opsz" 144;
+  font-size: clamp(52px, 9vw, 72px);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+.answer .lbl {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 238, 0.78);
+  align-self: center;
+}
+.answer .desc {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(250, 246, 238, 0.92);
+}
+
+/* Formula */
+.formula {
+  background: var(--brick-tint);
+  border-left: 3px solid var(--brick);
+  padding: 9px 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--brick-deep);
+  border-radius: 0 8px 8px 0;
+  margin-top: 10px;
+}
+.formula b {
+  font-weight: 800;
+  font-style: normal;
+}
+
+/* Pattern box */
+.pattern-box {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 13px 16px;
+}
+.pattern-box .pl {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brick-soft);
+  margin-bottom: 6px;
+}
+.pattern-box .pl::before {
+  content: "▸ ";
+  color: var(--brick);
+}
+.pattern-box .pf {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--paper);
+}
+.pattern-box .pf b {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--paper);
+}
+
+/* Three-col concept grid */
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.concept-cell {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.concept-cell .ct {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.concept-cell .cn {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.concept-cell .cd {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.concept-cell.hi {
+  background: var(--brick);
+  color: var(--paper);
+  border-color: var(--brick);
+}
+.concept-cell.hi .ct { color: var(--brick-soft); }
+.concept-cell.hi .cn { color: var(--paper); }
+.concept-cell.hi .cd { color: rgba(250,246,238,0.9); }
+
+/* Two-col split */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.mini-card {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+}
+.mini-card.dark {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.mini-card .mh {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 12.5px;
+  color: var(--brick);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.mini-card.dark .mh { color: var(--brick-soft); }
+.mini-card .mt {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.15;
+  margin-bottom: 5px;
+}
+.mini-card .mb {
+  font-size: 13px;
+  line-height: 1.42;
+  flex: 1;
+}
+.mini-card.dark .mb { color: rgba(250,246,238,0.88); }
+.mini-card .mb b { font-weight: 700; }
+.mini-card .mtag {
+  display: inline-block;
+  margin-top: 7px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 3px 7px;
+  background: var(--brick);
+  color: var(--paper);
+  border-radius: 4px;
+  align-self: flex-start;
+  text-transform: uppercase;
+}
+.mini-card.dark .mtag {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* 4-grid for inventory */
+.quad-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.quad {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.quad.bk { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.quad .qh {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--brick);
+  text-transform: uppercase;
+}
+.quad.bk .qh { color: var(--brick-soft); }
+.quad .qc {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.quad.bk .qc { color: rgba(250,246,238,0.85); }
+.quad .qv {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--brick);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  letter-spacing: -0.01em;
+}
+.quad.bk .qv { color: var(--paper); }
+
+/* Row list for Card 10 */
+.row-list { display: flex; flex-direction: column; gap: 6px; }
+.qrow {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+}
+.qrow .ql {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--brick);
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+  min-width: 38px;
+}
+.qrow .qb {
+  flex: 1;
+  line-height: 1.4;
+}
+.qrow .qb b { font-weight: 700; }
+.qrow .qa {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--brick);
+  flex-shrink: 0;
+}
+
+/* One body compare */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.bs {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.bs.bs-c { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.bs .bsh {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brick);
+  margin-bottom: 8px;
+}
+.bs.bs-c .bsh { color: var(--brick-soft); }
+.bs .bsr {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--line-soft);
+  font-weight: 500;
+}
+.bs.bs-c .bsr { border-bottom-color: rgba(250,246,238,0.15); }
+.bs .bsr:last-child { border-bottom: none; }
+.bs .bsr.kill {
+  color: var(--brick);
+  text-decoration: line-through;
+  font-weight: 700;
+}
+.bs .bsr.keep {
+  color: var(--ink);
+  font-weight: 700;
+}
+.bs.bs-c .bsr.keep { color: var(--paper); }
+
+/* Cover */
+.cover {
+  background-color: var(--ink);
+  color: var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(250, 246, 238, 0.05) 1px, transparent 0);
+  background-size: 5px 5px;
+  justify-content: space-between;
+}
+.cover .display { color: var(--paper); }
+.cover .display em { color: var(--brick); }
+.cover .section-label {
+  color: var(--brick);
+  padding-top: 0;
+}
+.cover .section-label::after { background: var(--brick); }
+.cover .card-num { color: rgba(250,246,238,0.3); }
+.cover .meta {
+  font-family: var(--serif);
+  font-style: italic;
+  color: rgba(250, 246, 238, 0.7);
+  font-size: 16px;
+  line-height: 1.45;
+  margin-top: 20px;
+  max-width: 92%;
+}
+.cover .meta em {
+  color: var(--brick);
+  font-style: italic;
+}
+.cover .nav-hint {
+  display: flex;
+  gap: 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12px;
+  color: rgba(250, 246, 238, 0.45);
+  letter-spacing: 0.08em;
+}
+.cover .nav-hint span::before {
+  content: "·  ";
+  color: var(--brick);
+}
+.cover .nav-hint span:first-child::before { content: ""; }
+
+/* Final card summary */
+.final-summary {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+}
+.final-summary .fst {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.final-summary ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.final-summary li {
+  font-size: 13.5px;
+  line-height: 1.4;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.final-summary li .tag {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--brick);
+  flex-shrink: 0;
+  width: 62px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Yellow highlighter — last card only */
+.highlighter {
+  background: linear-gradient(180deg, transparent 30%, var(--yellow) 30%, var(--yellow) 88%, transparent 88%);
+  padding: 0 3px;
+  font-weight: 700;
+  color: var(--ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.closing {
+  text-align: center;
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.closing b {
+  font-style: normal;
+  color: var(--brick);
+  font-weight: 800;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(calc(100vh - 180px) * 4 / 5, 92vw);
+}
+.btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.15s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.btn:hover { background: var(--brick); transform: scale(1.06); }
+.btn:active { transform: scale(0.95); }
+.btn:disabled { opacity: 0.22; cursor: not-allowed; transform: none; }
+.btn:disabled:hover { background: var(--ink); transform: none; }
+
+.progress-wrap { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.progress {
+  height: 2px;
+  background: rgba(26, 22, 18, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--brick);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.22,1,0.36,1);
+}
+.counter {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+/* Tighter layout on shorter screens */
+@media (max-height: 900px) {
+  .lede { font-size: 15.5px; }
+  .zero-step { padding: 11px 14px; }
+  .zero-step .text { font-size: 13.5px; line-height: 1.4; }
+  .calc .row { font-size: 15.5px; padding: 2px 0; }
+  .calc .row.sum .v { font-size: 17px; }
+  .calc .row.indent { font-size: 13px; }
+  .calc .row.indent .v { font-size: 13px; }
+  .answer { padding: 11px 16px; }
+  .answer .desc { font-size: 12.5px; }
+  .trap-item { font-size: 13px; gap: 8px; }
+  .trap-list { gap: 4px; }
+  .formula { font-size: 14px; padding: 8px 12px; }
+  .mini-card { padding: 10px 12px; }
+  .mini-card .mt { font-size: 14px; }
+  .mini-card .mb { font-size: 12.5px; line-height: 1.4; }
+  .mini-card .mtag { font-size: 10.5px; padding: 2px 6px; }
+  .quad { padding: 9px 11px; }
+  .quad .qc { font-size: 11.5px; }
+  .quad .qv { font-size: 16px; }
+  .qrow { padding: 8px 12px; font-size: 13px; }
+  .qrow .qa { font-size: 14px; }
+  .compare { gap: 8px; }
+  .bs { padding: 11px 13px; }
+  .bs .bsr { font-size: 12.5px; }
+  .final-summary { padding: 12px 14px; }
+  .final-summary li { font-size: 13px; }
+  .closing { font-size: 13.5px; margin-top: 10px; }
+  .three-col { gap: 7px; }
+  .concept-cell { padding: 11px 11px; }
+  .concept-cell .cd { font-size: 12px; }
+  .divider { margin: 10px 0; }
+  .pattern-box { padding: 11px 14px; }
+  .pattern-box .pf { font-size: 13px; line-height: 1.5; }
+}
+
+.card * { user-select: none; -webkit-user-select: none; }
+
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="viewport">
+    <div class="track">
+
+      <!-- ============================================== -->
+      <!-- 01 · COVER                                     -->
+      <!-- ============================================== -->
+      <div class="card cover">
+        <div class="head-area">
+          <div class="section-label">Ch 8~9 · Survival kit</div>
+          <div class="card-num">01</div>
+        </div>
+
+        <div style="margin-top: auto; margin-bottom: auto;">
+          <div class="display">Business<br>Combination<em>.</em></div>
+          <div class="meta">
+            Buy a company — <em>combine, strip, fill the gap.</em><br>
+            The whole arc, 11 cards. ㄱㄱ
+          </div>
+        </div>
+
+        <div class="nav-hint">
+          <span>← →</span>
+          <span>SWIPE</span>
+          <span>DRAG</span>
+          <span>TAP</span>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 02 · WHEN — control                            -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">When · The trigger</div>
+          <div class="card-num">02</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2"><em>Control</em><br>is everything.</h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">See "<b>unless</b>" in the prompt? Circle it. The answer hides in the <b>exception</b>, not the rule.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="lede">&gt; 50% stake → <b>control</b> → consolidate. 끝.<br>One exception only: <b>bankruptcy</b> (court takes control).</div>
+
+        <div class="formula">No control → no consol. <b>Bankruptcy only.</b></div>
+
+        <div class="trap-block">
+          <div class="trap-label">Trap map — still consolidate</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span>Fiscal year 3-month gap → <b>adjust, consolidate</b></span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>Manufacturing vs real estate? → <b>still consolidate</b></span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>Sub is a finance company → <b>irrelevant, consolidate</b></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 03 · HOW — Cost / Equity / Consolidation       -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">How · How you hold it</div>
+          <div class="card-num">03</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">Frozen · Alive · <em>Fused</em></h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">Split by % first. <b>&lt; 20%</b> Cost. <b>20~50%</b> Equity. <b>&gt; 50%</b> Fuse. Then the details.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="three-col">
+          <div class="concept-cell">
+            <div class="ct">&lt; 20%</div>
+            <div class="cn">Cost</div>
+            <div class="cd">Frozen. Stays at price paid. No change.</div>
+          </div>
+          <div class="concept-cell hi">
+            <div class="ct">20~50%</div>
+            <div class="cn">Equity</div>
+            <div class="cd">Alive. NI ↑ · Div ↓. CV moves.</div>
+          </div>
+          <div class="concept-cell">
+            <div class="ct">&gt; 50%</div>
+            <div class="cn">Fused</div>
+            <div class="cd">Consol F/S. One body.</div>
+          </div>
+        </div>
+
+        <div class="formula"><b>Cost</b> frozen, <b>Equity</b> alive. Dividends drop CV under Equity.</div>
+
+        <div class="trap-block">
+          <div class="trap-label">Traps</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span>Equity dividend = income? → No. <b>Return of capital</b>. CV ↓</span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>"Cost never moves?" → impairment is the exception. Rare.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 04 · EQUATION — Goodwill                       -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">Equation · Goodwill</div>
+          <div class="card-num">04</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">GW = <em>Paid − FV(NA)</em></h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text"><b>FV, not BV.</b> Sub's old <b>Goodwill</b> and <b>AD</b> — both ignored. Acquirer starts fresh.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="calc">
+          <div class="row"><span class="lbl-l">Paid</span><span class="v">620,000</span></div>
+          <div class="row sub"><span class="lbl-l">(−) FV NA</span><span class="v">(470,000)</span></div>
+          <div class="row indent"><span class="lbl-l">Cash</span><span class="v">60,000</span></div>
+          <div class="row indent"><span class="lbl-l">Inventory @FV</span><span class="v">150,000</span></div>
+          <div class="row indent"><span class="lbl-l">PPE @FV</span><span class="v">380,000</span></div>
+          <div class="row indent"><span class="lbl-l">Liabilities</span><span class="v">(120,000)</span></div>
+          <div class="row sum"><span class="lbl-l">Goodwill</span><span class="v plug">150,000</span></div>
+        </div>
+
+        <div class="formula">Acquirer's clean slate. Everything at <b>FV</b>.</div>
+
+        <div class="trap-block">
+          <div class="trap-label">Trap keywords</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span>Computed with <b>BV</b> → 80,000 (wrong)</span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>Carrying over sub's <b>old GW / AD</b> → ignore both</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 05 · VARIATIONS (BONUS)                        -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">
+            Variations
+            <span class="bonus-pill">★ BONUS</span>
+          </div>
+          <div class="card-num">05</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">Partial · <em>Bargain</em></h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">If &lt; 100%, add <b>NCI@FV</b> on top, then strip. Result negative → not GW, it's a <b>Gain (P/L)</b>.</div>
+        </div>
+
+        <div class="two-col" style="margin-top: 12px;">
+          <div class="mini-card">
+            <div class="mh">80% Acquisition</div>
+            <div class="mt">Add NCI@FV</div>
+            <div class="mb">
+              Paid 700,000<br>
+              + NCI <b>180,000</b><br>
+              Total 880,000<br>
+              − FV NA 800,000
+            </div>
+            <span class="mtag">GW 80,000</span>
+          </div>
+
+          <div class="mini-card dark">
+            <div class="mh">Bargain</div>
+            <div class="mt">Paid &lt; FV NA</div>
+            <div class="mb">
+              Paid 800,000<br>
+              − FV NA 820,000<br>
+              = <b>(20,000)</b><br>
+              → Gain to P/L
+            </div>
+            <span class="mtag">Bargain Gain</span>
+          </div>
+        </div>
+
+        <div class="formula"><b>GW = (Paid + NCI@FV) − FV(NA)</b>. Negative → Gain.</div>
+
+        <div class="trap-block">
+          <div class="trap-label">Traps</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span>Bargain gain as <b>OCI / Extraordinary</b>? → Both wrong. <b>Current P/L</b>.</span></div>
+            <div class="trap-item"><span class="mark">✗</span><span><b>Forgot NCI</b> → fake negative GW. Top mistake.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 06 · COSTS                                     -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">Costs · Where they land</div>
+          <div class="card-num">06</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">Costs split <em>three ways</em></h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">Split first: <b>advisory</b> or <b>issuance</b>? Advisory hits P/L. Issuance nets against the a/c that was issued.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="calc">
+          <div class="row"><span class="lbl-l">Finders · Consultants</span><span class="v" style="color: var(--brick);">P/L</span></div>
+          <div class="row"><span class="lbl-l">Direct · Indirect cost</span><span class="v" style="color: var(--brick);">P/L</span></div>
+          <div class="row"><span class="lbl-l">Stock issue cost</span><span class="v" style="color: var(--ink-soft);">APIC ↓</span></div>
+          <div class="row"><span class="lbl-l">Registration fees</span><span class="v" style="color: var(--ink-soft);">APIC ↓</span></div>
+          <div class="row"><span class="lbl-l">Bond issue cost</span><span class="v" style="color: var(--ink-soft);">Bond payable ↓</span></div>
+        </div>
+
+        <div class="formula">Advisory → <b>P/L</b>. Issuance → <b>net against the issued a/c</b>.</div>
+
+        <div class="trap-block">
+          <div class="trap-label">Trap keywords</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span><b>Registration</b> = stock registration → <b>APIC ↓</b>, not P/L</span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>"Add to Goodwill?" → <b>old rule</b>. Now expensed.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 07 · STEP UP                                   -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">Step up · Two remeasurements</div>
+          <div class="card-num">07</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">Prior stake · <em>FV ≠ BV</em></h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">Step acq → remeasure the <b>stake you already held</b>. Sub's asset <b>FV ≠ BV</b>? Carry that asset at FV.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <div class="mh">Step Acquisition</div>
+            <div class="mt">Prior stake</div>
+            <div class="mb">
+              Remeasure to <b>FV at acq date</b>.<br>
+              Gain/loss → <b>current P/L</b><br>
+              <span style="color: var(--muted);">(Not OCI ⚠)</span>
+            </div>
+            <span class="mtag">P/L</span>
+          </div>
+
+          <div class="mini-card">
+            <div class="mh">FV ≠ BV</div>
+            <div class="mt">Sub's asset</div>
+            <div class="mb">
+              Add diff to <b>that a/c</b>.<br>
+              Inventory → Inventory.<br>
+              <span style="color: var(--muted);">(Not Goodwill ⚠)</span>
+            </div>
+            <span class="mtag">Into asset</span>
+          </div>
+        </div>
+
+        <div class="formula">Remeasure gain → <b>P/L</b>. FV diff → <b>the asset itself</b>.</div>
+
+        <div class="trap-block">
+          <div class="trap-label">Traps</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span>Step gain as <b>OCI</b>? → No. P/L. <b>Classic wrong answer</b>.</span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>FV diff as <b>Deferred Credit</b>? → No. Into the asset.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 08 · ONE BODY                                  -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">One body · Consol principle</div>
+          <div class="card-num">08</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">Separate alive<br><em>Consol dead</em></h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">Before solving, ask <b>"Separate or Consol F/S?"</b> The answer flips. Next 2 cards run on this rule.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="compare">
+          <div class="bs">
+            <div class="bsh">Separate (Strut)</div>
+            <div class="bsr keep">Payable to Plane ✓</div>
+            <div class="bsr">Sales</div>
+            <div class="bsr">Inventory</div>
+            <div class="bsr">A/R · A/P</div>
+          </div>
+          <div class="bs bs-c">
+            <div class="bsh">Consol (Plane)</div>
+            <div class="bsr kill">Payable to Plane</div>
+            <div class="bsr kill">Internal Sales</div>
+            <div class="bsr keep">Unrealized ↓</div>
+            <div class="bsr kill">Internal A/R · A/P</div>
+          </div>
+        </div>
+
+        <div class="formula">One body can't sell to itself. <b>Kill all internal stuff.</b></div>
+
+        <div class="trap-block">
+          <div class="trap-label">Reaction map</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">→</span><span>"Separate B/S" → <b>show as is</b></span></div>
+            <div class="trap-item"><span class="mark">→</span><span>"Consol B/S" → <b>eliminate intercompany</b></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 09 · INVENTORY                                 -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">Inventory · 4 Qs, one pattern</div>
+          <div class="card-num">09</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2"><em>Sum − Consol</em> = intercompany</h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">All 4 Pard/Spin Qs run on <b>one formula</b>. Burn it in before scanning the table top-down.</div>
+        </div>
+
+        <div class="pattern-box" style="margin-top: 11px;">
+          <div class="pl">Test-day pattern</div>
+          <div class="pf">
+            <b>Internal sales/COGS</b> = (sum of separate) − consol<br>
+            <b>Internal A/R · A/P</b> = (sum of separate) − consol<br>
+            <b>Unrealized profit</b> = held × margin
+          </div>
+        </div>
+
+        <div class="quad-grid" style="margin-top: 10px;">
+          <div class="quad">
+            <div class="qh">Internal sales</div>
+            <div class="qc">(200+140) − 308</div>
+            <div class="qv">$32,000</div>
+          </div>
+          <div class="quad">
+            <div class="qh">Held inventory</div>
+            <div class="qc">32 × 0.375 × 0.75</div>
+            <div class="qv">$9,000</div>
+          </div>
+          <div class="quad bk">
+            <div class="qh">Unrealized</div>
+            <div class="qc">12,000 − 9,000</div>
+            <div class="qv">$3,000</div>
+          </div>
+          <div class="quad">
+            <div class="qh">Internal A/P</div>
+            <div class="qc">(26+19) − 39</div>
+            <div class="qv">$6,000</div>
+          </div>
+        </div>
+
+        <div class="trap-block" style="margin-top: 10px;">
+          <div class="trap-label">Traps</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span><b>Markup vs margin</b> mix-up. Sales 200, GP 50 → margin 25%</span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>Forget the <b>sold portion</b>. Only <b>37.5%</b> held.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 10 · HARD ASSETS                               -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">Hard assets · PPE + bonds</div>
+          <div class="card-num">10</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">Restore · <em>1/UL</em> · Bond gain</h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text">Within one body, internal PPE sale and bond purchase are all <b>"never happened."</b> Restore PPE; external bond buy = parent's redemption.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row-list">
+          <div class="qrow">
+            <span class="ql">Asset</span>
+            <div class="qb"><b>Cost</b> 1,100,000 stays / <b>AD</b> 300,000<br>Sale price & new AD → <b>never happened</b></div>
+            <span class="qa">Restore</span>
+          </div>
+          <div class="qrow">
+            <span class="ql">Depr</span>
+            <div class="qb">Lower depr = <b>Gain × 1/UL</b><br>Salem 3 yrs → 1/3 = <b>33.33%</b></div>
+            <span class="qa">1/UL</span>
+          </div>
+          <div class="qrow">
+            <span class="ql">Bond</span>
+            <div class="qb">Seal buys from outside = <b>parent redeems</b><br>CV 1,075 − buy 975 = <b>100K Gain</b></div>
+            <span class="qa">CV−buy</span>
+          </div>
+        </div>
+
+        <div class="formula"><b>Asset</b> restore cost. <b>Depr</b> ÷ remaining UL. <b>Bond</b> buy = redemption.</div>
+
+        <div class="trap-block">
+          <div class="trap-label">Traps</div>
+          <div class="trap-list">
+            <div class="trap-item"><span class="mark">✗</span><span>Use the <b>seller's UL</b> → wrong. Use new user's UL.</span></div>
+            <div class="trap-item"><span class="mark">✗</span><span>Bond gain split to <b>NCI</b>? → Parent's bond, <b>all to RE</b>.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 11 · END — yellow highlights                   -->
+      <!-- ============================================== -->
+      <div class="card">
+        <div class="head-area">
+          <div class="section-label">End · One page to take home</div>
+          <div class="card-num">11</div>
+        </div>
+
+        <div class="title-area">
+          <h2 class="h2">Test-day <em>arsenal</em></h2>
+        </div>
+
+        <div class="zero-step">
+          <span class="zero-badge">근데 그 전에</span>
+          <div class="text"><b>NCI</b> = NI × (1−ownership). <b>Downstream</b> unrealized doesn't touch Star NI → NCI unchanged.</div>
+        </div>
+
+        <div class="answer">
+          <span class="lbl">NCI<br>Example</span>
+          <span class="spotlight">24K</span>
+          <span class="desc">80,000 × 30%<br>= $24,000</span>
+        </div>
+
+        <div class="final-summary" style="margin-top: 11px;">
+          <div class="fst">One-page arsenal</div>
+          <ul>
+            <li><span class="tag">When</span><span><span class="highlighter">control</span> → consolidate. Bankruptcy only exception.</span></li>
+            <li><span class="tag">Equation</span><span><span class="highlighter">GW = Paid − FV(NA)</span>. With NCI; negative → Gain.</span></li>
+            <li><span class="tag">Costs</span><span>Advisory → P/L · Issuance → APIC/Bond</span></li>
+            <li><span class="tag">Step</span><span>Prior stake <span class="highlighter">remeasured to FV → P/L</span></span></li>
+            <li><span class="tag">One body</span><span><span class="highlighter">Intercompany dies</span>. Sum − consol.</span></li>
+            <li><span class="tag">NCI</span><span><span class="highlighter">NI × (1−own)</span>. Downstream irrelevant.</span></li>
+          </ul>
+        </div>
+
+        <div class="closing">그냥 끝. <b>ㄱㄱ ㅋㅋ</b></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-prev" aria-label="prev">‹</button>
+    <div class="progress-wrap">
+      <div class="progress"><div class="progress-fill"></div></div>
+      <div class="counter">01 / 11</div>
+    </div>
+    <button class="btn btn-next" aria-label="next">›</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var viewport = document.querySelector('.viewport');
+  var track = document.querySelector('.track');
+  var cards = document.querySelectorAll('.card');
+  var total = cards.length;
+  var counter = document.querySelector('.counter');
+  var fill = document.querySelector('.progress-fill');
+  var prevBtn = document.querySelector('.btn-prev');
+  var nextBtn = document.querySelector('.btn-next');
+
+  var idx = 0;
+  var dragging = false;
+  var startX = 0;
+  var dx = 0;
+  var moved = false;
+  var downTime = 0;
+
+  function render() {
+    track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+    counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+    fill.style.width = (((idx + 1) / total) * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === total - 1;
+  }
+  function go(n) { idx = Math.max(0, Math.min(total - 1, n)); render(); }
+  function goNext() { go(idx + 1); }
+  function goPrev() { go(idx - 1); }
+
+  prevBtn.addEventListener('click', function(e) { e.stopPropagation(); goPrev(); });
+  nextBtn.addEventListener('click', function(e) { e.stopPropagation(); goNext(); });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goNext(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+  });
+
+  function getX(e) {
+    if (e.touches && e.touches[0]) return e.touches[0].clientX;
+    if (e.changedTouches && e.changedTouches[0]) return e.changedTouches[0].clientX;
+    return e.clientX;
+  }
+  function onDown(e) {
+    if (e.target.closest('.btn')) return;
+    dragging = true;
+    moved = false;
+    startX = getX(e);
+    dx = 0;
+    downTime = Date.now();
+    track.classList.add('dragging');
+  }
+  function onMove(e) {
+    if (!dragging) return;
+    var x = getX(e);
+    dx = x - startX;
+    if (Math.abs(dx) > 6) moved = true;
+    track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + dx + 'px))';
+  }
+  function onUp() {
+    if (!dragging) return;
+    dragging = false;
+    track.classList.remove('dragging');
+    var w = viewport.offsetWidth;
+    var dt = Date.now() - downTime;
+    var flick = dt < 250 && Math.abs(dx) > 30;
+    if (dx < -w * 0.18 || (flick && dx < 0)) goNext();
+    else if (dx > w * 0.18 || (flick && dx > 0)) goPrev();
+    else render();
+  }
+
+  viewport.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  viewport.addEventListener('touchstart', onDown, { passive: true });
+  window.addEventListener('touchmove', onMove, { passive: true });
+  window.addEventListener('touchend', onUp);
+  window.addEventListener('touchcancel', onUp);
+
+  viewport.addEventListener('click', function(e) {
+    if (moved) { moved = false; return; }
+    if (e.target.closest('.btn')) return;
+    if (idx < total - 1) goNext();
+  });
+  viewport.addEventListener('dragstart', function(e) { e.preventDefault(); });
+  viewport.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
